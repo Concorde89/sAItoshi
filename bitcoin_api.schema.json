@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bitcoin x402 API response schema",
+  "description": "Schemas for paid Bitcoin endpoints. Covers both 200 success and 402 x402 payment-required responses.",
+  "oneOf": [
+    {
+      "title": "x402 Payment Required (HTTP 402)",
+      "type": "object",
+      "required": ["x402Version", "accepts", "facilitator"],
+      "properties": {
+        "x402Version": { "type": "integer", "enum": [1] },
+        "accepts": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["scheme", "network", "maxAmountRequired", "resource", "payTo"],
+            "properties": {
+              "scheme": { "type": "string" },
+              "network": { "type": "string" },
+              "maxAmountRequired": { "type": "string", "pattern": "^[0-9]+$" },
+              "resource": { "type": "string" },
+              "description": { "type": "string" },
+              "mimeType": { "type": "string" },
+              "payTo": { "type": "string" },
+              "maxTimeoutSeconds": { "type": "integer" },
+              "asset": { "type": "string" },
+              "extra": { "type": "object", "additionalProperties": true },
+              "outputSchema": { "type": "object", "additionalProperties": true }
+            },
+            "additionalProperties": true
+          }
+        },
+        "facilitator": { "type": "string" },
+        "error": { "type": ["object", "null"], "additionalProperties": true }
+      },
+      "additionalProperties": true
+    },
+    {
+      "title": "Success: Blockchain Info (HTTP 200)",
+      "type": "object",
+      "properties": {
+        "chain": { "type": "string" },
+        "blocks": { "type": "integer" },
+        "headers": { "type": "integer" },
+        "bestblockhash": { "type": "string" },
+        "difficulty": { "type": "number" },
+        "mediantime": { "type": "integer" },
+        "verificationprogress": { "type": "number" },
+        "initialblockdownload": { "type": "boolean" },
+        "size_on_disk": { "type": "integer" },
+        "pruned": { "type": "boolean" },
+        "warnings": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": true
+    },
+    {
+      "title": "Success: Block Hash (HTTP 200)",
+      "type": "object",
+      "properties": {
+        "bestBlockHash": { "type": "string" },
+        "blockHash": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    {
+      "title": "Success: Block Data (HTTP 200)",
+      "type": "object",
+      "additionalProperties": true
+    },
+    {
+      "title": "Success: Mempool Info (HTTP 200)",
+      "type": "object",
+      "properties": {
+        "size": { "type": "integer" },
+        "bytes": { "type": "integer" },
+        "usage": { "type": "integer" },
+        "maxmempool": { "type": "integer" },
+        "mempoolminfee": { "type": "number" }
+      },
+      "additionalProperties": true
+    },
+    {
+      "title": "Success: Network Info (HTTP 200)",
+      "type": "object",
+      "additionalProperties": true
+    },
+    {
+      "title": "Success: Fee Estimate (HTTP 200)",
+      "type": "object",
+      "properties": {
+        "feerate": { "type": "number" },
+        "blocks": { "type": "integer" }
+      },
+      "additionalProperties": true
+    },
+    {
+      "title": "Success: Decoded Transaction (HTTP 200)",
+      "type": "object",
+      "additionalProperties": true
+    }
+  ]
+}
+
